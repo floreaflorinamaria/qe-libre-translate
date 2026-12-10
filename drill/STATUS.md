@@ -1,7 +1,7 @@
 # Drill status
 Input: input/task.md
 Time box: 40m · Started: 2026-12-10 11:19 · Write-up at: 11:47
-Current: IT1 – HG4 pending (after fixes)
+Current: IT1 – waiting for merge; Plan revision (Phase 2) – HG2 pending
 Plan approved: 11:30
 
 | When | Step | Result / decision |
@@ -20,3 +20,4 @@ Plan approved: 11:30
 | 11:35 | IT1 review | Approve with comments: 0 blocker, 0 major, 4 minor, 3 nit |
 | 11:36 | HG4 | Apply findings RV-1-01..04 |
 | 11:37 | IT1 fixes | RV-1-01..04 applied; full 14/15 (LIM-03 open-question), green 14/14 |
+| 11:42 | HG4 | Stop IT1 here; QE asks for a Phase 2 (auth, translations, integration, negative) → plan revision + HG2 |
