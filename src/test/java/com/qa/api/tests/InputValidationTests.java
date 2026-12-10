@@ -9,7 +9,7 @@ import java.util.Map;
 
 public class InputValidationTests extends BaseApiTest {
 
-    @DataProvider
+    @DataProvider(parallel = true)
     public Object[][] invalidRequestsP1() {
         return new Object[][]{
                 {"VAL-01a q missing", TranslateRequests.without("q")},
@@ -17,7 +17,7 @@ public class InputValidationTests extends BaseApiTest {
         };
     }
 
-    @DataProvider
+    @DataProvider(parallel = true)
     public Object[][] invalidRequestsP2() {
         return new Object[][]{
                 {"VAL-01b source missing", TranslateRequests.without("source")},

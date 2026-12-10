@@ -1,7 +1,7 @@
 # Drill status
 Input: input/task.md
 Time box: 40m · Started: 2026-12-10 11:19 · Write-up at: 11:49
-Current: IT2 – committing, PR; then coverage (write-up time reached)
+Current: Done – final approved; PR #2 and #3 to merge
 Plan approved: 11:30
 
 | When | Step | Result / decision |
@@ -26,3 +26,7 @@ Plan approved: 11:30
 | 11:45 | IT1 merged | PR #1 merged, main pulled; branch qe/it2-auth-files-negative |
 | 11:45 | IT2 | PR #1 was merged before e703237 (review fixes) + 5c39252 (review/status); merged them into the IT2 branch |
 | 11:48 | IT2 implement | 21 run: 17 pass; DEF-001 (500 on unknown download), Q-7 (missing/invalid key → 429); green 17/17. Review skipped: write-up time reached |
+| 11:49 | IT2 PR | https://github.com/floreaflorinamaria/qe-libre-translate/pull/2 ; → coverage |
+| 11:50 | Coverage | README.md + drill/coverage.md written; final run 21: 17 pass, 1 known-bug, 3 open-question |
+| 11:52 | Final gate | QE: add parallel execution, new PR (4 min). Done: methods/4 threads, same 21/17 results; README updated |
+| 11:53 | Final gate | Approved |
