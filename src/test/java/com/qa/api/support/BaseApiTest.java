@@ -10,6 +10,7 @@ import io.restassured.response.Response;
 import org.testng.annotations.BeforeSuite;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.assertj.core.api.Assertions.assertThat;
 
 public abstract class BaseApiTest {
 
@@ -37,8 +38,14 @@ public abstract class BaseApiTest {
     }
 
     protected static void assertError400(Response r) {
-        r.then().statusCode(400)
-                .contentType("application/json")
+        assertThat(r.statusCode()).as("expected 400, response: %s", r.asString()).isEqualTo(400);
+        r.then().contentType("application/json")
                 .body(matchesJsonSchemaInClasspath("schemas/error.json"));
+    }
+
+    protected static void assertSuccess200(Response r) {
+        assertThat(r.statusCode()).as("expected 200, response: %s", r.asString()).isEqualTo(200);
+        r.then().contentType("application/json")
+                .body(matchesJsonSchemaInClasspath("schemas/translate-success.json"));
     }
 }

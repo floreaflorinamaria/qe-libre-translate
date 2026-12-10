@@ -1,5 +1,6 @@
 package com.qa.api.tests;
 
+import com.qa.api.data.TestData;
 import com.qa.api.data.TranslateRequests;
 import com.qa.api.support.BaseApiTest;
 import io.restassured.response.Response;
@@ -30,8 +31,8 @@ public class TranslateContractTests extends BaseApiTest {
 
     @Test(groups = {"it1", "p2"}, description = "TR-02 – auto-detect adds detectedLanguage with language and confidence")
     public void autoDetectReportsDetectedLanguage() {
-        Response r = client.translate(TranslateRequests.of("Bonjour, comment allez-vous aujourd'hui ?", "auto", "en"));
-        r.then().statusCode(200).body(matchesJsonSchemaInClasspath("schemas/translate-success.json"));
+        Response r = client.translate(TranslateRequests.of(TestData.FRENCH_SENTENCE, "auto", "en"));
+        assertSuccess200(r);
 
         SoftAssertions soft = new SoftAssertions();
         soft.assertThat(r.jsonPath().getString("detectedLanguage.language")).as(r.asString()).isEqualTo("fr");

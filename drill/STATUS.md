@@ -1,7 +1,7 @@
 # Drill status
 Input: input/task.md
-Time box: 40m · Started: 2026-12-10 11:19 · Write-up at: 11:47
-Current: IT1 – implement: committing, PR
+Time box: 40m · Started: 2026-12-10 11:19 · Write-up at: 11:49
+Current: IT2 – committing, PR; then coverage (write-up time reached)
 Plan approved: 11:30
 
 | When | Step | Result / decision |
@@ -16,3 +16,13 @@ Plan approved: 11:30
 | 11:30 | IT1 design | 9 cases (6 P1, 3 P2) in drill/it1/test-cases.md; HG3 asked |
 | 11:31 | HG3 | Approved (assumptions accepted; OK to commit/push/PR) |
 | 11:34 | IT1 implement | 15 run: 14 pass, 1 open-question (LIM-03, Q-2); green build 14/14 |
+| 11:34 | IT1 PR | https://github.com/floreaflorinamaria/qe-libre-translate/pull/1 (branch qe/it1-payload-boundaries) |
+| 11:35 | IT1 review | Approve with comments: 0 blocker, 0 major, 4 minor, 3 nit |
+| 11:36 | HG4 | Apply findings RV-1-01..04 |
+| 11:37 | IT1 fixes | RV-1-01..04 applied; full 14/15 (LIM-03 open-question), green 14/14 |
+| 11:42 | HG4 | Stop IT1 here; QE asks for a Phase 2 (auth, translations, integration, negative) → plan revision + HG2 |
+| 11:43 | HG2 rev | Phase 2 approved; QE: 7 min for Phase 2 → write-up at 11:49, P1 cases only |
+| 11:44 | HG3 IT2 | Approved (5 P1 cases) |
+| 11:45 | IT1 merged | PR #1 merged, main pulled; branch qe/it2-auth-files-negative |
+| 11:45 | IT2 | PR #1 was merged before e703237 (review fixes) + 5c39252 (review/status); merged them into the IT2 branch |
+| 11:48 | IT2 implement | 21 run: 17 pass; DEF-001 (500 on unknown download), Q-7 (missing/invalid key → 429); green 17/17. Review skipped: write-up time reached |

@@ -28,6 +28,7 @@
         <poll.timeout.s>300</poll.timeout.s>
         <char.limit>200</char.limit>
         <batch.limit>3</batch.limit>
+        <keys.base.uri>http://127.0.0.1:5002</keys.base.uri>
         <auth.user></auth.user>
         <auth.password></auth.password>
         <auth.other.user></auth.other.user>
@@ -113,6 +114,7 @@
                         <poll.timeout.s>${poll.timeout.s}</poll.timeout.s>
                         <char.limit>${char.limit}</char.limit>
                         <batch.limit>${batch.limit}</batch.limit>
+                        <keys.base.uri>${keys.base.uri}</keys.base.uri>
                         <auth.user>${auth.user}</auth.user>
                         <auth.password>${auth.password}</auth.password>
                         <auth.other.user>${auth.other.user}</auth.other.user>

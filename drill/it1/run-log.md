@@ -7,6 +7,9 @@
 | 1 | 2026-12-10 11:33 | `./mvnw test -Dgroups=it1,smoke` | 15 run, 14 pass, 1 fail (LIM-03) |
 | 2 | 11:34 | `./mvnw test` (full suite) | 15 run, 14 pass, 1 fail (LIM-03, tagged open-question) |
 | 3 | 11:34 | `./mvnw test -DexcludedGroups=known-bug,open-question` | 14 run, 14 pass, BUILD SUCCESS |
+| 4 | 11:37 | `./mvnw test` after review fixes RV-1-01..04 | 15 run, 14 pass, 1 fail (LIM-03, open-question) |
+| 5 | 11:37 | `./mvnw test -DexcludedGroups=known-bug,open-question` | 14 run, 14 pass, BUILD SUCCESS |
+| 6 | 11:37 | `./mvnw test -Dgroups=p1` | 8 run, 8 pass |
 
 15 = 9 cases, with VAL-01 expanding to 7 data-provider rows.
 
@@ -34,7 +37,7 @@ None.
 ## Final result
 Green build: `JAVA_HOME=$(/usr/libexec/java_home -v 21) ./mvnw test -DexcludedGroups=known-bug,open-question`:
     [INFO] Running TestSuite
-    [INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.589 s -- in TestSuite
+    [INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.763 s -- in TestSuite
     [INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
     [INFO] BUILD SUCCESS
-    [INFO] Total time:  3.226 s
+    [INFO] Total time:  3.478 s
