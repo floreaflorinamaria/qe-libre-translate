@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["apiKeys", "charLimit", "filesTranslation", "keyRequired", "suggestions", "supportedFilesFormat", "language"],
+  "properties": {
+    "apiKeys": {"type": "boolean"},
+    "charLimit": {"type": "integer"},
+    "filesTranslation": {"type": "boolean"},
+    "keyRequired": {"type": "boolean"},
+    "suggestions": {"type": "boolean"},
+    "supportedFilesFormat": {"type": "array", "items": {"type": "string"}},
+    "language": {"type": "object", "required": ["source", "target"]}
+  }
+}
