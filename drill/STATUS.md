@@ -1,7 +1,7 @@
 # Drill status
 Input: input/task.md
 Time box: 40m · Started: 2026-12-10 11:19 · Write-up at: 11:49
-Current: Final gate – parallel PR open, awaiting QE approval
+Current: Done – final approved; PR #2 and #3 to merge
 Plan approved: 11:30
 
 | When | Step | Result / decision |
@@ -29,3 +29,4 @@ Plan approved: 11:30
 | 11:49 | IT2 PR | https://github.com/floreaflorinamaria/qe-libre-translate/pull/2 ; → coverage |
 | 11:50 | Coverage | README.md + drill/coverage.md written; final run 21: 17 pass, 1 known-bug, 3 open-question |
 | 11:52 | Final gate | QE: add parallel execution, new PR (4 min). Done: methods/4 threads, same 21/17 results; README updated |
+| 11:53 | Final gate | Approved |
