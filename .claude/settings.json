@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git switch:*)", "Bash(git pull:*)", "Bash(git add:*)", "Bash(git commit:*)", "Bash(git push:*)",
+      "Bash(gh pr create:*)", "Bash(gh pr view:*)", "Bash(gh pr list:*)",
+      "Bash(./mvnw:*)", "Bash(JAVA_HOME=*)", "Bash(mkdir:*)", "Bash(date:*)", "Bash(lsof:*)",
+      "Bash(curl:*)", "Bash(java -jar:*)", "Bash(docker:*)"
+    ]
+  }
+}
