@@ -48,3 +48,10 @@ Java 21, Maven wrapper, RestAssured, TestNG, Jackson, AssertJ, Awaitility, rest-
 
 ## Project
 <!-- Filled in by qe-recon. Facts only ([spec] / [observed]), max 20 lines. -->
+- System: LibreTranslate v1.10.0, machine-translation HTTP API, black box (public HTTP API only; never read source, incl. a local LibreTranslate checkout).
+- Start (QE): `docker run -d --name libretranslate -p 5001:5000 libretranslate/libretranslate:v1.10.0 --load-only en,es,fr,de` (Docker Desktop: same image, container 5000 -> host 5001, args `--load-only en,es,fr,de`). Stop: `docker rm -f libretranslate`. Ready in ~20 s.
+- Base URL: `http://127.0.0.1:5001` – host port 5000 is taken by macOS AirPlay; use 127.0.0.1, not localhost.
+- Auth: none by default (`api_key` optional, `apiKeys:false`, `keyRequired:false`).
+- Endpoints: GET /languages, POST /translate (q string|array, source code|auto, target, format text|html, alternatives, glossary), POST /detect, POST /translate_file -> translatedFileUrl (GET /download_file/..), POST /suggest (disabled), GET /frontend/settings, GET /health, GET /spec (Swagger 2.0).
+- Errors: `{"error": string}` with 400/403/429/500 per spec. Limits (char/batch/req) off by default – server flags only.
+- Spec: repo README (no API content), docs.libretranslate.com (unversioned), /spec. Details in drill/recon.md.
