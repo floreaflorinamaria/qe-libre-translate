@@ -8,15 +8,13 @@ import org.testng.annotations.Test;
 
 import java.util.List;
 
-import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class PayloadLimitTests extends BaseApiTest {
 
     @Test(groups = {"it1", "p1"}, description = "LIM-01 – text of exactly charLimit characters is accepted")
     public void textAtCharLimitIsAccepted() {
-        client.translate(TranslateRequests.enToEs(TranslateRequests.text(TestConfig.CHAR_LIMIT)))
-                .then().statusCode(200).body(matchesJsonSchemaInClasspath("schemas/translate-success.json"));
+        assertSuccess200(client.translate(TranslateRequests.enToEs(TranslateRequests.text(TestConfig.CHAR_LIMIT))));
     }
 
     @Test(groups = {"it1", "p1"}, description = "LIM-02 – text of charLimit+1 characters is rejected with 400 and an error body")
@@ -35,7 +33,7 @@ public class PayloadLimitTests extends BaseApiTest {
     @Test(groups = {"it1", "p1"}, description = "LIM-04 – batch of exactly batchLimit texts is accepted")
     public void batchAtBatchLimitIsAccepted() {
         Response r = client.translate(TranslateRequests.enToEs(TranslateRequests.batch(TestConfig.BATCH_LIMIT, 10)));
-        r.then().statusCode(200).body(matchesJsonSchemaInClasspath("schemas/translate-success.json"));
+        assertSuccess200(r);
         assertThat(r.jsonPath().getList("translatedText")).as(r.asString()).hasSize(TestConfig.BATCH_LIMIT);
     }
 

@@ -1,7 +1,7 @@
 # Drill status
 Input: input/task.md
 Time box: 40m · Started: 2026-12-10 11:19 · Write-up at: 11:47
-Current: IT1 – implement: committing, PR
+Current: IT1 – HG4 pending (after fixes)
 Plan approved: 11:30
 
 | When | Step | Result / decision |
@@ -16,3 +16,7 @@ Plan approved: 11:30
 | 11:30 | IT1 design | 9 cases (6 P1, 3 P2) in drill/it1/test-cases.md; HG3 asked |
 | 11:31 | HG3 | Approved (assumptions accepted; OK to commit/push/PR) |
 | 11:34 | IT1 implement | 15 run: 14 pass, 1 open-question (LIM-03, Q-2); green build 14/14 |
+| 11:34 | IT1 PR | https://github.com/floreaflorinamaria/qe-libre-translate/pull/1 (branch qe/it1-payload-boundaries) |
+| 11:35 | IT1 review | Approve with comments: 0 blocker, 0 major, 4 minor, 3 nit |
+| 11:36 | HG4 | Apply findings RV-1-01..04 |
+| 11:37 | IT1 fixes | RV-1-01..04 applied; full 14/15 (LIM-03 open-question), green 14/14 |

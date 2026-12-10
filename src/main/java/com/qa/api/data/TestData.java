@@ -4,6 +4,8 @@ import java.util.UUID;
 
 public final class TestData {
 
+    public static final String FRENCH_SENTENCE = "Bonjour, comment allez-vous aujourd'hui ?";
+
     private TestData() {
     }
 
