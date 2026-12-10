@@ -41,6 +41,27 @@ JAVA_HOME=$(/usr/libexec/java_home -v 21) ./mvnw test -Dgroups=it1              
 ```
 Config properties: `-Dbase.uri` (default `http://127.0.0.1:5001`), `-Dkeys.base.uri` (`http://127.0.0.1:5002`), `-Dchar.limit=200` and `-Dbatch.limit=3` (they must match the server flags; the smoke test checks `charLimit` via `/frontend/settings`), `-Dpoll.interval.ms`, `-Dpoll.timeout.s`.
 
+### Run everything in Docker (no local JDK)
+`docker-compose.yml` starts both LibreTranslate instances (limits and keys), waits for their health checks, then builds and runs the test container (`docker/tests.Dockerfile`, JDK 21 + Maven wrapper, dependencies cached in the image):
+```bash
+docker compose up --build --exit-code-from tests --abort-on-container-exit
+```
+- By default the container runs the green build (`-DexcludedGroups=known-bug,open-question`).
+- To pass other Maven args, for example for the full suite or one phase:
+  ```bash
+  docker compose run --rm tests
+  docker compose run --rm tests -Dgroups=it1 -Dtest.threads=2
+  ```
+  The base URIs come from `MAVEN_ARGS` in the compose file. The services talk over the compose network, with no host ports, so this does not clash with instances already running on 5001/5002.
+- Surefire reports are written to `target/docker-reports/`.
+- Clean up with `docker compose down`.
+- Behind a corporate Maven mirror, the image build needs network access to Maven Central, or a `settings.xml` copied in.
+- To test an instance that is already running on the host:
+  ```bash
+  docker build -f docker/tests.Dockerfile -t lt-tests .
+  docker run --rm lt-tests -Dbase.uri=http://host.docker.internal:5001 -Dkeys.base.uri=http://host.docker.internal:5002
+  ```
+
 ## Framework
 - Java 21, RestAssured, TestNG, AssertJ, json-schema-validator, Awaitility.
 - Layers:
