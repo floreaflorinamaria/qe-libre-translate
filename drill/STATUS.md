@@ -1,7 +1,7 @@
 # Drill status
 Input: input/task.md
-Time box: 40m · Started: 2026-12-10 11:19 · Write-up at: 11:47
-Current: IT1 – waiting for merge; Plan revision (Phase 2) – HG2 pending
+Time box: 40m · Started: 2026-12-10 11:19 · Write-up at: 11:49
+Current: IT2 – committing, PR; then coverage (write-up time reached)
 Plan approved: 11:30
 
 | When | Step | Result / decision |
@@ -21,3 +21,8 @@ Plan approved: 11:30
 | 11:36 | HG4 | Apply findings RV-1-01..04 |
 | 11:37 | IT1 fixes | RV-1-01..04 applied; full 14/15 (LIM-03 open-question), green 14/14 |
 | 11:42 | HG4 | Stop IT1 here; QE asks for a Phase 2 (auth, translations, integration, negative) → plan revision + HG2 |
+| 11:43 | HG2 rev | Phase 2 approved; QE: 7 min for Phase 2 → write-up at 11:49, P1 cases only |
+| 11:44 | HG3 IT2 | Approved (5 P1 cases) |
+| 11:45 | IT1 merged | PR #1 merged, main pulled; branch qe/it2-auth-files-negative |
+| 11:45 | IT2 | PR #1 was merged before e703237 (review fixes) + 5c39252 (review/status); merged them into the IT2 branch |
+| 11:48 | IT2 implement | 21 run: 17 pass; DEF-001 (500 on unknown download), Q-7 (missing/invalid key → 429); green 17/17. Review skipped: write-up time reached |

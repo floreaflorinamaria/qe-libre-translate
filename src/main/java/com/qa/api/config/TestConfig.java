@@ -14,6 +14,7 @@ public final class TestConfig {
     public static final Duration POLL_TIMEOUT = Duration.ofSeconds(Long.getLong("poll.timeout.s", 300));
     public static final int CHAR_LIMIT = Integer.getInteger("char.limit", 200);
     public static final int BATCH_LIMIT = Integer.getInteger("batch.limit", 3);
+    public static final String KEYS_BASE_URI = System.getProperty("keys.base.uri", "http://127.0.0.1:5002");
     public static final String AUTH_USER = System.getProperty("auth.user", "");
     public static final String AUTH_PASSWORD = System.getProperty("auth.password", "");
     public static final String AUTH_OTHER_USER = System.getProperty("auth.other.user", "");

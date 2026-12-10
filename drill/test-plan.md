@@ -47,7 +47,8 @@ Black-box HTTP tests for one critical enterprise gap, plus the architectural bri
 ## 5. Phases
 | Phase | Areas | R | Est. cases | Est. time | Risk | Rationale |
 |---|---|---|---|---|---|---|
-| 1 – boundary & validation gateway tests | A1–A5 | R-03–R-07, R-10, R-11, R-15–R-17, R-21, R-22, R-25 | 8 | 17 min | H | The whole D-1 deliverable in one MR |
+| 1 – boundary & validation gateway tests | A1–A5 | R-03–R-07, R-10, R-11, R-15–R-17, R-21, R-22, R-25 | 8 | 17 min | H | The whole D-1 deliverable in one MR (done, PR #1) |
+| 2 – auth, translation features, file integration, negative | A6 (keys only), A7 (detect, html, alternatives, files) | R-06, R-08, R-12–R-14, R-20, R-24 | 9 | 15 min | H | QE request at HG4. API keys are the multi-tenant control; translate_file → download is the only multi-step flow |
 
 **Time budget:**
 - Recon: 7 min (11:19–11:26).
@@ -94,4 +95,17 @@ Black-box HTTP tests for one critical enterprise gap, plus the architectural bri
   - Q-5 D-9, the chat link → the QE exports and links it.
 
 ## Revisions
+- 11:38 – Phase 2 added at the QE's request (HG4). D4 changes: invalid and missing API keys move from cut to Phase 2, on a 2nd instance:
+  `docker run -d --name libretranslate-keys -p 5002:5000 libretranslate/libretranslate:v1.10.0 --load-only en,es --api-keys --req-limit 0`
+  (config `keys.base.uri`, default `http://127.0.0.1:5002`). Valid-key tests stay out: creating a key needs `ltmanage` inside the container, which is not black box. Rate limit (429) stays cut.
+  - Phase 2 cases:
+    - AUTH-01 missing key → 403 + error schema
+    - AUTH-02 invalid key → 403 + error schema
+    - AUTH-03 settings report `apiKeys`/`keyRequired` true
+    - TRN-01 /detect contract
+    - TRN-02 html keeps tags and attributes
+    - TRN-03 alternatives distinct and trimmed (F-1, Q-6)
+    - INT-01 translate_file → download serves a translated file
+    - NEG-01 unsupported file type / missing file → 400, unknown download → 404, malformed JSON / wrong type → 400, GET /translate → 405
+  - Time: the 40 m box doesn't fit Phase 2 plus the 12 min write-up (11:38 now). Extending the box to 60 m moves write-up to 12:07.
 - 11:28 – rebuilt from the assignment PDF supplied by the QE. The gap is now payload boundaries, limits are in scope, there are no exact-text oracles, and the brief (D-3 – D-7) is added to the write-up.
