@@ -1,0 +1,33 @@
+services:
+  libretranslate:
+    image: libretranslate/libretranslate:v1.10.0
+    command: ["--load-only", "en,es,fr,de", "--char-limit", "200", "--batch-limit", "3"]
+    healthcheck:
+      test: ["CMD", "/app/venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+
+  libretranslate-keys:
+    image: libretranslate/libretranslate:v1.10.0
+    command: ["--load-only", "en,es", "--api-keys", "--req-limit", "0"]
+    healthcheck:
+      test: ["CMD", "/app/venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+
+  tests:
+    build:
+      context: .
+      dockerfile: docker/tests.Dockerfile
+    depends_on:
+      libretranslate:
+        condition: service_healthy
+      libretranslate-keys:
+        condition: service_healthy
+    environment:
+      MAVEN_ARGS: "-Dbase.uri=http://libretranslate:5000 -Dkeys.base.uri=http://libretranslate-keys:5000"
+    command: ["-DexcludedGroups=known-bug,open-question"]
+    volumes:
+      - ./target/docker-reports:/tests/target/surefire-reports
